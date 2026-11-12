@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Vidya Krishnan M — Machine Learning and Data Science Researcher">
+    <title>Vidya Krishnan M | Research & Data Science</title>
+    <style>
+        :root {
+            --navy: #14243e;
+            --blue: #2563eb;
+            --ink: #25334b;
+            --muted: #64748b;
+            --bg: #f6f8fc;
+            --line: #e4eaf2
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+            color: var(--ink);
+            background: white;
+            line-height: 1.7
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: auto;
+            padding: 0 24px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: #ffffffed;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            z-index: 10
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 72px
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy)
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap
+        }
+
+        nav a {
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 55px;
+            align-items: center
+        }
+
+        .hero-photo {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            object-position: center 22%;
+            border-radius: 22px;
+            box-shadow: 0 24px 60px #14243e24;
+            border: 7px solid white
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #f0f5ff, #fff 62%);
+            padding: 110px 0 95px
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 800
+        }
+
+        h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            line-height: 1.12;
+            letter-spacing: -.045em;
+            color: var(--navy);
+            margin: 14px 0
+        }
+
+        h2 {
+            font-size: 32px;
+            letter-spacing: -.03em;
+            color: var(--navy);
+            margin: 0 0 24px
+        }
+
+        h3 {
+            font-size: 19px;
+            color: var(--navy);
+            margin: 0 0 10px
+        }
+
+        .lead {
+            font-size: 20px;
+            max-width: 760px;
+            color: #52637c
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 21px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            background: var(--blue);
+            color: white
+        }
+
+        .btn.secondary {
+            background: white;
+            color: var(--navy);
+            border: 1px solid #d4ddec
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            filter: brightness(.95)
+        }
+
+        section {
+            padding: 78px 0
+        }
+
+        section.alt {
+            background: var(--bg)
+        }
+
+        .intro {
+            max-width: 850px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px
+        }
+
+        .card {
+            padding: 27px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 5px 22px #1d355708
+        }
+
+        .card p {
+            margin: 0 0 14px
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 17px
+        }
+
+        .tag {
+            font-size: 12px;
+            background: #eaf0ff;
+            color: #2353a5;
+            border-radius: 30px;
+            padding: 5px 11px;
+            font-weight: 650
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 12px
+        }
+
+        .entry {
+            padding: 0 0 24px 22px;
+            border-left: 3px solid #d7e4fb;
+            margin: 0 0 20px
+        }
+
+        .entry h3 {
+            margin-bottom: 2px
+        }
+
+        .pubs {
+            padding-left: 23px
+        }
+
+        .pubs li {
+            margin-bottom: 14px
+        }
+
+        footer {
+            background: var(--navy);
+            color: #d7e4fa;
+            padding: 38px 0
+        }
+
+        footer a {
+            color: #b9d3ff
+        }
+
+        .contact {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        @media(max-width:750px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 32px
+            }
+
+            .hero-photo {
+                max-width: 280px;
+                aspect-ratio: 4/4;
+                object-position: center 20%
+            }
+
+            .nav {
+                align-items: flex-start;
+                flex-direction: column;
+                padding-top: 14px;
+                padding-bottom: 14px
+            }
+
+            nav {
+                gap: 10px
+            }
+
+            .hero {
+                padding: 70px 0
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 55px 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="#home">Vidya Krishnan M</a>
+            <nav aria-label="Main navigation"><a href="#about">About</a><a href="#skills">Skills</a><a
+                    href="#projects">Projects</a><a href="#publications">Publications</a><a
+                    href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="hero" id="home">
+            <div class="wrap hero-layout">
+                <div>
+                    <div class="eyebrow">Machine Learning · Data Science · Applied Research</div>
+                    <h1>Vidya Krishnan M</h1>
+                    <p class="lead">PhD Researcher in Computer Science specializing in predictive analytics, time-series
+                        forecasting, mathematical optimization, and intelligent systems.</p>
+                    <div class="buttons"><a class="btn" href="#projects">Explore Projects</a><a class="btn secondary"
+                            href="Vidya_Krishnan_CV.pdf" download>Download CV</a><a class="btn secondary"
+                            href="https://www.linkedin.com/in/vidya-krishnan-mololoth/" target="_blank"
+                            rel="noopener noreferrer">LinkedIn ↗</a></div>
+                </div><img class="hero-photo" src="profile-photo.jpg" alt="Portrait of Vidya Krishnan Mololoth"
+                    width="620" height="775">
+            </div>
+        </div>
+        <section id="about">
+            <div class="wrap">
+                <h2>About Me</h2>
+                <div class="intro">
+                    <p>I am a doctoral researcher in Computer Science at Luleå University of Technology, Sweden, with a
+                        Master's degree in Signal Processing. My expertise includes machine learning, sensor data
+                        analysis, algorithm development, and system validation.</p>
+                    <p>My research explores intelligent residential energy communities, integrating predictive models,
+                        mathematical optimization, and blockchain-based peer-to-peer energy trading. I build research
+                        prototypes, evaluate models using real-world data, and translate technical findings into
+                        practical systems.</p>
+                    <p>My industrial R&D background at Tata Elxsi includes control algorithm development, sensor data
+                        analysis, simulation, and experimental validation.</p>
+                </div>
+            </div>
+        </section>
+        <section class="alt" id="skills">
+            <div class="wrap">
+                <h2>Technical Skills</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Programming & Data</h3>
+                        <p>Python, Pandas, NumPy, scikit-learn, PyTorch, Flask, Matplotlib</p>
+                    </div>
+                    <div class="card">
+                        <h3>Machine Learning</h3>
+                        <p>Predictive modeling, time-series forecasting, deep learning, feature engineering, model
+                            evaluation</p>
+                    </div>
+                    <div class="card">
+                        <h3>Optimization & Engineering</h3>
+                        <p>Linear programming, mixed-integer linear programming, MATLAB, Simulink, Stateflow,
+                            model-based development, MIL testing</p>
+                    </div>
+                    <div class="card">
+                        <h3>Blockchain & Energy</h3>
+                        <p>Solidity, smart contracts, decentralized applications, smart grids, energy flexibility,
+                            peer-to-peer energy trading</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects">
+            <div class="wrap">
+                <h2>Selected Projects</h2>
+                <div class="grid">
+                    <article class="card"
+                        style="grid-column:1/-1;border-color:#b8cef9;background:linear-gradient(135deg,#f3f7ff,#fff)">
+                        <div class="eyebrow">Featured · Ongoing Research</div>
+                        <h3>iTrust-EC — Intelligent and Trustworthy Energy Communities</h3>
+                        <p>An integrated research framework combining machine learning-based household demand and solar
+                            PV forecasting, optimization-based appliance scheduling, community battery management, and
+                            blockchain-enabled peer-to-peer energy trading. A dashboard supports visualization and
+                            evaluation of energy community operations.</p>
+                        <p><strong>Focus:</strong> End-to-end system integration, privacy-aware trading architecture,
+                            and evaluation of energy and economic performance. </p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span
+                                class="tag">MILP</span><span class="tag">Smart Contracts</span><span class="tag">Energy
+                                Communities</span></div>
+                    </article>
+                    <article class="card">
+                        <h3>EnergyFlow — Predictive Energy Trading</h3>
+                        <p>Research platform integrating energy forecasting, optimization, and decentralized
+                            peer-to-peer exchange in residential energy communities.</p>
+                        <div class="tags"><span class="tag">Machine Learning</span><span
+                                class="tag">Optimization</span><span class="tag">Blockchain</span></div>
+                    </article>
+                    <article class="card">
+                        <h3>Residential Electricity & Solar PV Forecasting</h3>
+                        <p>Python-based predictive models trained and evaluated on residential consumption and solar
+                            generation data, using time-based holdout tests and error metrics including MAE and RMSE.
+                        </p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span
+                                class="tag">Time Series</span></div>
+                    </article>
+                    <article class="card">
+                        <h3>Smart Household Appliance Scheduling</h3>
+                        <p>LP and MILP approaches for constrained scheduling, energy flexibility, and peak reduction in
+                            residential energy communities.</p>
+                        <div class="tags"><span class="tag">MILP</span><span class="tag">Energy Optimization</span>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <h3>Secure Blockchain-Based Vehicular Communication</h3>
+                        <p>Blockchain-based secure vehicular communication prototype using Proof of Work, Raspberry Pi,
+                            Python, Flask, and model validation.</p>
+                        <div class="tags"><span class="tag">Blockchain</span><span class="tag">Raspberry Pi</span><span
+                                class="tag">Python</span></div>
+                    </article>
+                    <article class="card">
+                        <h3>Washing Machine Control & Vibration Reduction</h3>
+                        <p>Industrial R&D work involving control algorithms, sensor measurements, I2C data analysis,
+                            MATLAB/Simulink, experimental validation, and performance optimization.</p>
+                        <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span
+                                class="tag">Sensor Data</span></div>
+                    </article>
+                </div>
+     
+            </div>
+        </section>
+        <section class="alt" id="publications">
+            <div class="wrap">
+                <h2>Publications</h2>
+                <ol class="pubs">
+                    <li>Predictive Smart Scheduling of Household Appliances for Peak Reduction in Energy Communities —
+                        IEEE EEEIC, 2026</li>
+                    <li>EnergyFlow: Predictive trading platform for decentralized energy exchange — Elsevier SEGAN, 2025
+                    </li>
+                    <li>Consensus algorithm for energy applications: case study on P2P energy trading scenario — IET
+                        book chapter, 2024</li>
+                    <li>A Private Blockchain Based P2P Energy Trading Platform for Energy Users — IEEE Smartcities, 2023
+                    </li>
+                    <li>An Energy Trading Framework Using Smart Contracts — IEEE GreenTech, 2023</li>
+                    <li>Blockchain and Machine Learning for Future Smart Grids: A Review — MDPI Energies, 2023</li>
+                    <li>Secure Vehicular Communication using Blockchain Technology — SAE World Congress, 2020</li>
+                </ol>
+            
+            </div>
+        </section>
+        <section id="experience">
+            <div class="wrap">
+                <h2>Experience</h2>
+                <div class="entry">
+                    <h3>Doctoral Researcher — Luleå University of Technology</h3>
+                    <p class="meta">February 2021 – Present · Sweden</p>
+                    <p>Develop machine learning forecasting models, LP/MILP optimization algorithms, integrated research
+                        prototypes, and data analysis workflows; publish and present results in international research
+                        venues.</p>
+                </div>
+                <div class="entry">
+                    <h3>Senior Engineer — Tata Elxsi Limited</h3>
+                    <p class="meta">August 2019 – January 2021 · Trivandrum, India</p>
+                    <p>Developed and validated control algorithms for Panasonic washing machines, including vibration
+                        reduction, sensor and I2C data analysis, MATLAB/Simulink modeling, and experimental evaluation.
+                    </p>
+                </div>
+                <div class="entry">
+                    <h3>Master's Intern — Tata Elxsi Limited</h3>
+                    <p class="meta">September 2018 – July 2019 · Trivandrum, India</p>
+                    <p>Developed a blockchain-based secure vehicular communication framework and demonstrated
+                        vehicle-to-vehicle communication using Raspberry Pi.</p>
+                </div>
+            </div>
+        </section>
+        <section class="alt" id="education">
+            <div class="wrap">
+                <h2>Education & Certification</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>PhD in Computer Science</h3>
+                        <p>Luleå University of Technology, Sweden</p>
+                        <p class="meta">2021 – Present</p>
+                    </div>
+                    <div class="card">
+                        <h3>M.Tech in Signal Processing</h3>
+                        <p>Kerala Technical University, India</p>
+                        <p class="meta">2017 – 2019 · CGPA 9.46</p>
+                    </div>
+                    <div class="card">
+                        <h3>B.Tech in Electronics & Communication</h3>
+                        <p>Cochin University of Science and Technology, India</p>
+                        <p class="meta">2013 – 2017 · CGPA 8.54</p>
+                    </div>
+                    <div class="card">
+                        <h3>Machine Learning Specialization</h3>
+                        <p>DeepLearning.AI / Coursera</p>
+                        <p class="meta">2024</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact">
+            <div class="wrap">
+                <h2>Let's Connect</h2>
+                <p>Interested in machine learning, data science, research collaboration, or engineering opportunities?
+                    Get in touch.</p>
+                <div class="contact"><a href="mailto:vidyakrishnan15@gmail.com">Email me ↗</a><a
+                        href="https://www.linkedin.com/in/vidya-krishnan-mololoth/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn ↗</a><a href="Vidya_Krishnan_CV.pdf" download>Download CV
+                        ↓</a></div>
+                <p class="meta">Gothenburg, Sweden</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">© 2026 Vidya Krishnan M · Machine Learning & Data Science Researcher</div>
+    </footer>
+</body>
+
+</html>
